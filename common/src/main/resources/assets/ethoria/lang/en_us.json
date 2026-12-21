@@ -1,0 +1,13 @@
+{
+  "itemGroup.ethoria": "Example Mod Tab",
+  "block.ethoria.example_block": "Example Block",
+  "item.ethoria.example_item": "Example Item",
+
+  "ethoria.configuration.title": "Ethoria Configs",
+  "ethoria.configuration.section.ethoria.common.toml": "Ethoria Configs",
+  "ethoria.configuration.section.ethoria.common.toml.title": "Ethoria Configs",
+  "ethoria.configuration.items": "Item List",
+  "ethoria.configuration.logDirtBlock": "Log Dirt Block",
+  "ethoria.configuration.magicNumberIntroduction": "Magic Number Text",
+  "ethoria.configuration.magicNumber": "Magic Number"
+}

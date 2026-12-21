@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'Ethoria'
+
+file('versions').listFiles()?.findAll {
+    it.isDirectory() && new File(it, 'build.gradle').isFile() && new File(it, 'version.properties').isFile()
+}?.sort { it.name }?.each { directory ->
+    def projectName = "mc${directory.name}"
+
+    include projectName
+    project(":${projectName}").projectDir = directory
+}

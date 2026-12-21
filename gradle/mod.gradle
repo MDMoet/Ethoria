@@ -1,0 +1,125 @@
+def target = new Properties()
+file('version.properties').withInputStream { target.load(it) }
+
+def minecraftVersion = target.getProperty('minecraft_version')
+def minecraftVersionRange = target.getProperty('minecraft_version_range')
+def neoVersion = target.getProperty('neo_version')
+def javaVersion = target.getProperty('java_version').toInteger()
+
+def modId = providers.gradleProperty('mod_id').get()
+def modName = providers.gradleProperty('mod_name').get()
+def modVersion = providers.gradleProperty('mod_version').get()
+def modLicense = providers.gradleProperty('mod_license').get()
+def modGroupId = providers.gradleProperty('mod_group_id').get()
+
+def sharedJava = rootProject.file('common/src/main/java')
+def sharedResources = rootProject.file('common/src/main/resources')
+
+version = modVersion
+group = modGroupId
+
+base {
+    archivesName = "${modId}-${minecraftVersion}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+sourceSets {
+    main {
+        java {
+            srcDir sharedJava
+        }
+
+        resources {
+            srcDir sharedResources
+            srcDir 'src/generated/resources'
+
+            exclude '**/*.bbmodel'
+            exclude '**/.cache/**'
+        }
+    }
+}
+
+repositories {
+    // Additional dependency repositories.
+}
+
+runs {
+    configureEach {
+        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        systemProperty 'forge.logging.console.level', 'debug'
+
+        workingDirectory project.layout.projectDirectory.dir('run').dir(name)
+
+        modSource project.sourceSets.main
+    }
+
+    client {
+        systemProperty 'neoforge.enabledGameTestNamespaces', modId
+    }
+
+    server {
+        systemProperty 'neoforge.enabledGameTestNamespaces', modId
+        argument '--nogui'
+    }
+
+    gameTestServer {
+        systemProperty 'neoforge.enabledGameTestNamespaces', modId
+    }
+
+    clientData {
+        arguments.addAll '--mod', modId, '--all', '--output', file('src/generated/resources').absolutePath, '--existing', sharedResources.absolutePath
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    implementation "net.neoforged:neoforge:${neoVersion}"
+}
+
+tasks.withType(ProcessResources).configureEach {
+    def replaceProperties = [
+            minecraft_version      : minecraftVersion,
+            minecraft_version_range: minecraftVersionRange,
+            neo_version            : neoVersion,
+            mod_id                 : modId,
+            mod_name               : modName,
+            mod_license            : modLicense,
+            mod_version            : modVersion
+    ]
+
+    inputs.properties replaceProperties
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand replaceProperties
+    }
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = "${modId}-${minecraftVersion}"
+            from components.java
+        }
+    }
+
+    repositories {
+        maven {
+            url = uri('repo')
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
