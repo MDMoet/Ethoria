@@ -1,13 +1,11 @@
 {
-  "itemGroup.ethoria": "Example Mod Tab",
-  "block.ethoria.example_block": "Example Block",
-  "item.ethoria.example_item": "Example Item",
+  "itemGroup.ethoria.main": "Ethoria",
+  "block.ethoria.firefly_jar": "Firefly jar",
+  "item.ethoria.firefly_jar": "Firefly jar",
+  "block.ethoria.jar": "Jar",
+  "item.ethoria.jar": "Jar",
 
   "ethoria.configuration.title": "Ethoria Configs",
   "ethoria.configuration.section.ethoria.common.toml": "Ethoria Configs",
-  "ethoria.configuration.section.ethoria.common.toml.title": "Ethoria Configs",
-  "ethoria.configuration.items": "Item List",
-  "ethoria.configuration.logDirtBlock": "Log Dirt Block",
-  "ethoria.configuration.magicNumberIntroduction": "Magic Number Text",
-  "ethoria.configuration.magicNumber": "Magic Number"
+  "ethoria.configuration.section.ethoria.common.toml.title": "Ethoria Configs"
 }

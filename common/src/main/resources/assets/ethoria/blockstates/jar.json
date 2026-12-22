@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"jars=1": {
+			"model": "ethoria:block/jar"
+		},
+		"jars=2": {
+			"model": "ethoria:block/two_jars"
+		},
+		"jars=3": {
+			"model": "ethoria:block/three_jars"
+		}
+	}
+}
